@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapports du mois · {{ mois_txt }}</title>
+<style>
+  body { margin:0; background:#e9e2d4; color:#1E2A2F; font-family:"Segoe UI",Arial,Helvetica,sans-serif; }
+  .feuille { max-width:760px; margin:28px auto; background:#F6F1E7; padding:40px 48px; border-left:7px solid #C8553D; }
+  .tampon { font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:#6b6b6b; }
+  h1 { font-size:38px; margin:8px 0 4px; }
+  p { color:#6b6b6b; margin-top:0; }
+  table { width:100%; border-collapse:collapse; margin-top:24px; }
+  th { text-align:left; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#6b6b6b;
+       border-bottom:2px solid #1E2A2F; padding:8px 6px; }
+  td { padding:12px 6px; border-bottom:1px solid #e0d5bf; }
+  td.n { text-align:right; font-variant-numeric:tabular-nums; }
+  a { color:#1E2A2F; font-weight:700; text-decoration-color:#C8553D; text-underline-offset:3px; }
+  .bon { color:#6B7F3A; } .mauvais { color:#C8553D; }
+</style>
+</head>
+<body>
+<div class="feuille">
+  <div class="tampon">Reporting clients</div>
+  <h1>Rapports du mois</h1><p style="margin-top:-2px">{{ mois_txt }}</p>
+  <table>
+    <tr><th>Client</th><th>Secteur</th><th>Objectif</th><th class="n">Résultat</th><th class="n">vs mois préc.</th></tr>
+    {% for l in lignes %}
+    <tr><td><a href="{{ l.fichier }}">{{ l.nom }}</a></td><td>{{ l.secteur }}</td><td>{{ l.objectif }}</td>
+        <td class="n">{{ l.resultat }}</td>
+        <td class="n {{ 'bon' if l.delta and l.delta.bon else 'mauvais' }}">{{ l.delta.txt if l.delta else '—' }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+</body>
+</html>

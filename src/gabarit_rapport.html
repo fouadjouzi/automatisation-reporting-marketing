@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ client.nom }} · bilan {{ mois_txt }}</title>
+<style>
+  :root { --encre:#1E2A2F; --terre:#C8553D; --olive:#6B7F3A; --sable:#E3D5B8; --papier:#F6F1E7; --gris:#6b6b6b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#e9e2d4; color:var(--encre); font-family:"Segoe UI",Arial,Helvetica,sans-serif; }
+  .feuille { max-width:860px; margin:28px auto; background:var(--papier); padding:44px 52px 36px;
+             box-shadow:0 1px 0 #d6cbb4, 0 12px 30px rgba(30,42,47,.12); position:relative; }
+  .feuille::before { content:""; position:absolute; left:0; top:0; bottom:0; width:7px; background:var(--terre); }
+  .tampon { font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--gris); }
+  .tampon b { color:var(--terre); }
+  h1 { font-family:"Segoe UI",Arial,Helvetica,sans-serif; font-size:38px; line-height:1.1; margin:10px 0 2px; font-weight:700; }
+  .soustitre { color:var(--gris); margin:0 0 30px; }
+  .haut { display:grid; grid-template-columns:1.1fr 1fr; gap:28px; align-items:end; }
+  .hero .chiffre { font-family:"Segoe UI",Arial,Helvetica,sans-serif; font-size:64px; line-height:1; font-weight:700; }
+  .hero svg { display:block; margin-top:-6px; }
+  .hero .lib { font-size:15px; margin-top:6px; }
+  .tickets { display:flex; flex-direction:column; gap:10px; }
+  .ticket { border:1.5px dashed #bfb39a; padding:9px 14px; display:flex; justify-content:space-between; align-items:baseline; }
+  .ticket .l { font-size:12px; color:var(--gris); text-transform:lowercase; }
+  .ticket .v { font-weight:700; font-size:17px; }
+  .d { font-size:12px; margin-left:8px; font-weight:500; } .bon { color:var(--olive); } .mauvais { color:var(--terre); } .neutre { color:var(--gris); }
+  .postit { font-size:17px; line-height:1.4; background:#F9E7A3;
+            padding:14px 18px 16px; margin:34px 0 8px; transform:rotate(-1.2deg); width:78%;
+            box-shadow:2px 3px 0 rgba(0,0,0,.06); }
+  .postit small { display:block;  font-size:10px; letter-spacing:.15em;
+                  text-transform:uppercase; color:#8a7a3c; margin-bottom:4px; }
+  h2 { font-family:"Segoe UI",Arial,Helvetica,sans-serif; font-weight:600; font-size:19px; margin:36px 0 8px;
+       display:flex; gap:12px; align-items:baseline; }
+  h2 span {  font-size:12px; color:var(--terre); font-weight:700; }
+  ul.notes { padding-left:0; list-style:none; margin:0; }
+  ul.notes li { padding:9px 0 9px 26px; border-bottom:1px solid #e6dcc8; position:relative; }
+  ul.notes li::before { content:"→"; position:absolute; left:2px; color:var(--terre); }
+  img { width:100%; display:block; }
+  .pied { margin-top:34px; padding-top:12px; border-top:1px solid #e0d5bf; display:flex;
+          justify-content:space-between; font-size:11px; color:var(--gris); }
+  @media (max-width:640px) { .feuille{padding:28px 22px;} .haut{grid-template-columns:1fr;} .postit{width:100%;} h1{font-size:34px;} }
+</style>
+</head>
+<body>
+<div class="feuille">
+  <div class="tampon"><b>Bilan mensuel</b> · {{ mois_txt }}</div>
+  <h1>{{ client.nom }}</h1>
+  <p class="soustitre">{{ client.secteur }} — campagnes Meta &amp; Google</p>
+
+  <div class="haut">
+    <div class="hero">
+      <div class="chiffre">{{ hero.valeur }}</div>
+      <svg width="210" height="14" viewBox="0 0 210 14"><path d="M2 9 C 40 3, 70 13, 110 7 S 180 4, 207 8" stroke="#C8553D" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      <div class="lib">{{ hero.libelle }} ce mois-ci
+        {% if hero.delta %}<span class="d {{ 'bon' if hero.delta.bon else 'mauvais' }}">{{ hero.delta.txt }} vs mois précédent</span>{% endif %}</div>
+    </div>
+    <div class="tickets">
+      {% for t in tickets %}
+      <div class="ticket"><span class="l">{{ t.libelle }}</span>
+        <span><span class="v">{{ t.valeur }}</span>{% if t.delta %}<span class="d {{ 'neutre' if t.delta.bon is none else ('bon' if t.delta.bon else 'mauvais') }}">{{ t.delta.txt }}</span>{% endif %}</span></div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="postit"><small>à retenir</small>{{ a_retenir }}</div>
+
+  <h2><span>01</span>Ce qu'il faut savoir</h2>
+  <ul class="notes">{% for n in notes %}<li>{{ n }}</li>{% endfor %}</ul>
+
+  <h2><span>02</span>L'année en un coup d'œil</h2>
+  <img src="data:image/png;base64,{{ graphes.tendance }}" alt="Tendance sur 12 mois">
+
+  <h2><span>03</span>Les campagnes du mois</h2>
+  <img src="data:image/png;base64,{{ graphes.campagnes }}" alt="Campagnes">
+
+  <h2><span>04</span>Qui répond&nbsp;?</h2>
+  <img src="data:image/png;base64,{{ graphes.audience }}" alt="Audience">
+
+  <div class="pied"><span>Rapport généré automatiquement</span><span>Démonstration portfolio · données fictives</span></div>
+</div>
+</body>
+</html>

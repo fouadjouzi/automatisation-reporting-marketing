@@ -1,0 +1,7 @@
+client_id,nom,secteur,objectif,panier_moyen_da
+C01,Client 1,Restauration,ventes,2800
+C02,Client 2,Santé,contacts,0
+C03,Client 3,Prêt-à-porter en ligne,ventes,6500
+C04,Client 4,Formation,contacts,0
+C05,Client 5,Immobilier,contacts,0
+C06,Client 6,High-tech en ligne,ventes,18000

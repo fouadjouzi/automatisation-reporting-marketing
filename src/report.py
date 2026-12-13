@@ -76,7 +76,7 @@ def graphe_tendance(mensuel, obj):
 
 
 def graphe_campagnes(par_campagne, obj):
-    cle, titre = ("cout_contact_da", "coût par contact (DA) — plus c'est bas, mieux c'est") if obj == "contacts" \
+    cle, titre = ("cout_contact_da", "coût par contact (DA)") if obj == "contacts" \
         else ("roas", "DA de chiffre d'affaires pour 1 DA investi")
     d = par_campagne.sort_values(cle, ascending=(cle == "roas"))
     noms = d["plateforme"].str.replace(" Ads", "") + " · " + d["campagne"]

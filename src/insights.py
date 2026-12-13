@@ -4,8 +4,8 @@
 # Ici ce sont des règles simples (résultat reproductible) ; brancher un LLM
 # se fait dans `passe_ia()`.
 #
-# Plusieurs tournures par message pour éviter l'effet "rapport robot"
-# quand on lit 20 rapports d'affilée.
+# Plusieurs formulations par message (graine fixe par client et par mois), pour
+# que vingt rapports lus à la suite ne se répètent pas mot pour mot.
 
 import random
 
